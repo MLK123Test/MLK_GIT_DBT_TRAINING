@@ -1,0 +1,7 @@
+snapshots:
+  - name: emp_snap
+    relation: source('ETH', 'EMPLOYE_DETILS')
+    config:
+      unique_key: EMP_ID
+      strategy: timestamp
+      updated_at: RCD_CREATED_DT

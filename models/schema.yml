@@ -1,0 +1,52 @@
+models:
+  - name: emp_incr_append
+    description: "This model is used to test the incremental loading of employee details."
+    columns:
+      - name: EMP_ID
+        description: "Unique identifier for each employee."
+        data_tests:
+          - incrtest_unq
+      - name: EMP_LOCATION
+        data_tests:
+          - accepted_values: 
+              values: ['Bangalore', 'HYDERABAD', 'Chennai', 'VIZAG']
+
+
+  - name: stg_token_transfers
+    columns:
+      - name: transaction_hash
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_transactions')
+              field: hash
+
+  - name: stg_transactions
+    columns:
+      - name: to_address
+        data_tests:
+          - not_null
+      - name: hash
+        data_tests:
+          - relationships:
+              to: ref('stg_token_transfers')
+              field: transaction_hash
+              config:
+                severity: error
+                error_if: ">100000"
+                warn_if: ">1000"
+
+  - name: transactions_enriched
+    columns:
+      - name: to_address
+        data_tests:
+          - not_null
+      - name: hash
+        data_tests:
+          - relationships:
+              to: ref('stg_transactions')
+              field: hash
+
+
+
+

@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: ETH
+    database: ETH
+    schema: ETH_SCHEMA
+    tables:
+      - name: TRANSACTIONS
+      - name: CONTRACTS
+      - name: TOKEN_TRANSFERS
+      - name: EMPLOYE_DETILS
+        columns:
+           - name: EMP_ID
+             data_tests:
+              - not_null
+              - unique
+      - name: EMPLOYE_DETILS_NEW
+
