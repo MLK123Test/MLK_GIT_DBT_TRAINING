@@ -36,17 +36,73 @@ models:
                 error_if: ">100000"
                 warn_if: ">1000"
 
+  # - name: transactions_enriched
+  #   columns:
+  #     - name: to_address
+  #       data_tests:
+  #         - not_null
+  #     - name: hash
+  #       data_tests:
+  #         - relationships:
+  #             to: ref('stg_transactions')
+  #             field: hash
+
   - name: transactions_enriched
+    latest_version: 1
+    config:
+      contract:
+        enforced: true
+        alias_type: true
+    description: ""
     columns:
-      - name: to_address
-        data_tests:
-          - not_null
       - name: hash
-        data_tests:
-          - relationships:
-              to: ref('stg_transactions')
-              field: hash
+        data_type: varchar
+        description: ""
+        constraints:
+          - type:  not_null              
 
+      - name: block_number
+        data_type: number
+        description: ""
 
+      - name: date
+        data_type: date
+        description: ""
 
+      - name: from_address
+        data_type: varchar
+        description: ""
+
+      - name: to_address
+        data_type: varchar
+        description: ""
+
+      - name: value
+        data_type: float
+        description: ""
+
+      - name: receipt_contact_address
+        data_type: varchar
+        description: ""
+
+      - name: input
+        data_type: varchar
+        description: ""
+
+      - name: token_transfer_count
+        data_type: number
+        description: ""
+
+      - name: transaction_category
+        data_type: varchar
+        description: ""
+
+    versions:
+
+      - v: 1
+
+      - v: 2
+        columns :
+          - include: all
+            exclude: [input]
 

@@ -1,0 +1,2 @@
+select 1 as ID_TEMP_EMP,
+"MLK" as EMP_NAME_STATE

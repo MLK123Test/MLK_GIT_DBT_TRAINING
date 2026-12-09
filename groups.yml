@@ -1,0 +1,12 @@
+groups:
+    - name: employees
+      description: "Transactions enriched with additional information"
+      owners:
+        - name: "Laksman"
+          email: "laksman@example.com"
+
+    - name: eth
+      description: "Transactions enriched with additional information"
+      owners:
+        - name: "Laksman"
+          email: "laksman@example.com"

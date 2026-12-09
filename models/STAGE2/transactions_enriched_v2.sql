@@ -1,6 +1,7 @@
 {{ config(
     materialized='incremental',
-    incremental_strategy='append'
+    incremental_strategy='append',
+    on_schema_change='append_new_columns'
 ) }}
 
 
@@ -12,7 +13,6 @@ T.FROM_ADDRESS,
 T.TO_ADDRESS,
 T.VALUE,
 T.RECEIPT_CONTACT_ADDRESS,
-T.INPUT,
 TT.TOKEN_TRANSFER_COUNT,
 
 CASE WHEN T.RECEIPT_CONTACT_ADDRESS != '' THEN 'CREATE_CONTRACT'
