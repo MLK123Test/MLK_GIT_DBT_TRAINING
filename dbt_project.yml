@@ -36,3 +36,10 @@ models:
       +materialized: view
     stage:
       +materialized: table
+    emp_incr_append:
+      +grants:
+          select: ['TESTER']
+
+      +post-hook:
+        - GRANT USAGE ON DATABASE DBT TO ROLE TESTER;
+        - GRANT USAGE ON SCHEMA DBT.DBT_SCHEMA TO ROLE TESTER;
